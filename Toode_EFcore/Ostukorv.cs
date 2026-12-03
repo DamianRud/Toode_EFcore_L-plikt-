@@ -5,7 +5,7 @@ public class OstukorviRida
     public Toode Toode { get; set; } = null!;
     public int Kogus { get; set; }
 
-    public decimal Summa => Toode.Hind * Kogus;
+    public decimal Summa => HinnaKalkulaator.ArvutaSumma(Toode.Hind, Kogus);
 
     public override string ToString() =>
         $"{Toode.Toodenimetus} – {Kogus} tk × {Toode.Hind:F2} € = {Summa:F2} €";

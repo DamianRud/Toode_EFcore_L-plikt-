@@ -12,8 +12,8 @@ namespace Tooded_EFCore;
     {
         public void Saada(string saaja, string teema, string sisu, string manusFail)
         {
-            string saatja = Environment.GetEnvironmentVariable("damianrud257@gmail.com") ?? "";
-            string rakenduseParool = Environment.GetEnvironmentVariable("fwvd zvea tqjl vudz") ?? "";
+            string saatja = Environment.GetEnvironmentVariable("") ?? "";
+            string rakenduseParool = Environment.GetEnvironmentVariable("") ?? "";
 
             if (string.IsNullOrWhiteSpace(saatja) ||
                 string.IsNullOrWhiteSpace(rakenduseParool))

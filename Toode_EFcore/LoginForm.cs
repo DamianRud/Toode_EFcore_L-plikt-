@@ -243,16 +243,10 @@ public partial class LoginForm : Form
 
     private void btnLogin_Click(object? sender, EventArgs e)
     {
-        string email = txtEmail.Text.Trim().ToLowerInvariant();
-
         using var db = new ToodedContext();
+        var kasutaja = new KasutajaTeenus(db).LogiSisse(txtEmail.Text, txtParool.Text);
 
-        var kasutaja = db.Kasutajad
-            .FirstOrDefault(k => k.Email == email);
-
-        if (kasutaja == null ||
-            !PasswordHelper.Verify(
-                txtParool.Text, kasutaja.ParoolHash))
+        if (kasutaja == null)
         {
             lblVeateade.Text = English
                 ? "Incorrect email or password."

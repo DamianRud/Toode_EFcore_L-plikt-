@@ -68,6 +68,13 @@ internal static class Program
 
     private static void LooAlgkasutajad(ToodedContext db)
     {
+        var admin = db.Kasutajad.FirstOrDefault(k => k.Email == "admin@admin.ee");
+
+        if (admin != null)
+        {
+            admin.ParoolHash = PasswordHelper.Hash("admin123");
+            db.SaveChanges();
+        }
         if (db.Kasutajad.Any()) return;
 
         db.Kasutajad.AddRange(

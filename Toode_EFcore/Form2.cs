@@ -1,5 +1,5 @@
 ﻿
-using System.Globalization;
+
 using Microsoft.EntityFrameworkCore;
 
 namespace Tooded_EFCore;
@@ -240,23 +240,19 @@ public partial class Form2 : Form
     // ---------- Vormi andmete kontroll ----------
     private bool LoeVorm(Toode toode)
     {
-        if (string.IsNullOrWhiteSpace(txtNimetus.Text))
+        if (!ToodeValidaator.OnKorrektneNimi(txtNimetus.Text))
         {
             MessageBox.Show(Keel.T("Sisesta toote nimetus.", "Enter a product name."));
             return false;
         }
 
-        if (!int.TryParse(txtKogus.Text, out int kogus) || kogus < 0)
+        if (!ToodeValidaator.LoeKogus(txtKogus.Text, out int kogus))
         {
             MessageBox.Show(Keel.T("Kogus peab olema täisarv (0 või rohkem).", "Quantity must be a whole number (0 or more)."));
             return false;
         }
 
-        if (!decimal.TryParse(
-            txtHind.Text.Replace(',', '.'),
-            NumberStyles.Number,
-            CultureInfo.InvariantCulture,
-            out decimal hind) || hind < 0)
+        if (!ToodeValidaator.LoeHind(txtHind.Text, out decimal hind))
         {
             MessageBox.Show(Keel.T("Hind peab olema arv, nt 2,50.", "Price must be a number, e.g. 2.50."));
             return false;

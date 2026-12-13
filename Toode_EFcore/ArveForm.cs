@@ -590,76 +590,27 @@ public partial class ArveForm : Form
     private void btnSaadaEmail_Click(
         object? sender, EventArgs e)
     {
-        if (viimanePdf == null ||
-            !File.Exists(viimanePdf))
+        if (viimanePdf == null)
         {
-            MessageBox.Show(
-                Keel.T(
-                    "Kinnita ost või genereeri enne PDF.",
-                    "Confirm the purchase or generate a PDF first."));
-            return;
-        }
-
-        string saaja = txtEmail.Text.Trim();
-
-        if (!MailAddress.TryCreate(saaja, out _))
-        {
-            MessageBox.Show(
-                Keel.T(
-                    "Sisesta korrektne e-posti aadress.",
-                    "Enter a valid email address."));
-            return;
-        }
-
-        string saatja =
-            Environment.GetEnvironmentVariable(
-                "TOODED_EMAIL") ?? "";
-
-        string rakenduseParool =
-            Environment.GetEnvironmentVariable(
-                "TOODED_APP_PASSWORD") ?? "";
-
-        if (string.IsNullOrWhiteSpace(saatja) ||
-            string.IsNullOrWhiteSpace(rakenduseParool))
-        {
-            MessageBox.Show(
-                Keel.T(
-                    "E-posti saatmine pole seadistatud.",
-                    "Email sending is not configured."));
+            MessageBox.Show(Keel.T("Genereeri enne PDF.", "Generate a PDF first."));
             return;
         }
 
         try
         {
-            using var kiri = new MailMessage(
-                saatja, saaja,
-                Keel.T("Arve", "Invoice"),
-                Keel.T(
-                    "Arve on manuses.",
-                    "The invoice is attached."));
-
-            kiri.Attachments.Add(
-                new Attachment(viimanePdf));
-
-            using var smtp = new SmtpClient(
-                "smtp.gmail.com", 587)
+            string? viga = new ArveTeenus(new GmailSaatja()).SaadaArve(txtEmail.Text, viimanePdf);
+            if (viga != null)
             {
-                Credentials = new NetworkCredential(
-                    saatja, rakenduseParool),
-                EnableSsl = true
-            };
+                MessageBox.Show(viga);
+                return;
+            }
 
-            smtp.Send(kiri);
-
-            MessageBox.Show(
-                Keel.T("Arve saadetud!", "Invoice sent!"));
-
-            txtEmail.Clear();
+            MessageBox.Show(Keel.T("Arve saadetud!", "Invoice sent!"));
+            NaitaKorvi();
         }
         catch (Exception ex)
         {
-            MessageBox.Show(
-                Keel.T("Viga: ", "Error: ") + ex.Message);
+            MessageBox.Show(Keel.T("Viga: ", "Error: ") + ex.Message);
         }
     }
 

@@ -4,6 +4,11 @@ namespace Tooded_EFCore;
 
 public class ToodedContext : DbContext
 {
+
+    public ToodedContext() { }
+
+    // Testid annavad siia oma andmebaasi seadistuse
+    public ToodedContext(DbContextOptions<ToodedContext> options) : base(options) { }
     public DbSet<Toode> Toodetabel => Set<Toode>();
     public DbSet<Kasutaja> Kasutajad => Set<Kasutaja>();
     public DbSet<Kategooria> Kategooriatabel => Set<Kategooria>();
@@ -12,6 +17,8 @@ public class ToodedContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
+        if (optionsBuilder.IsConfigured) return;
+
         optionsBuilder.UseSqlite($"Data Source={Path.Combine(Kaustad.Juur, "tooded.db")}");
     }
 
